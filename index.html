@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6-in-1 Kalkulator Gacor — Rani</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-violet-100 via-sky-100 to-emerald-100 dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 text-slate-800 dark:text-slate-100">
+  <div class="max-w-6xl mx-auto p-4 md:p-6">
+    <!-- header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-violet-500 to-sky-500 shadow"></div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold">6‑in‑1 Kalkulator Gacor</h1>
+          <p class="text-sm opacity-70">by rani — liburan produktif ✨</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="darkToggle" class="btn">🌙 / ☀️</button>
+        <a href="#petunjuk" class="btn">petunjuk</a>
+      </div>
+    </header>
+
+    <!-- nav -->
+    <nav class="card p-2 sticky top-2 z-10">
+      <div class="flex flex-wrap gap-2">
+        <button class="btn tab-btn" data-tab="basic">basic</button>
+        <button class="btn tab-btn" data-tab="bmi">bmi</button>
+        <button class="btn tab-btn" data-tab="konversi">konversi</button>
+        <button class="btn tab-btn" data-tab="keuangan">keuangan</button>
+        <button class="btn tab-btn" data-tab="scientific">scientific</button>
+        <button class="btn tab-btn" data-tab="fun">fun</button>
+      </div>
+    </nav>
+
+    <!-- content -->
+    <main class="mt-6 space-y-6">
+
+      <!-- BASIC -->
+      <section id="tab-basic" class="card p-5">
+        <h2 class="text-lg font-semibold mb-3">kalkulator basic</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <input id="basic-display" class="w-full text-right text-2xl md:text-3xl p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="0" readonly />
+            <div class="grid-keys">
+              <button class="btn op" data-v="AC">AC</button>
+              <button class="btn op" data-v="DEL">DEL</button>
+              <button class="btn op" data-v="(">(</button>
+              <button class="btn op" data-v=")">)</button>
+              <button class="btn key" data-v="7">7</button>
+              <button class="btn key" data-v="8">8</button>
+              <button class="btn key" data-v="9">9</button>
+              <button class="btn op" data-v="/">÷</button>
+              <button class="btn key" data-v="4">4</button>
+              <button class="btn key" data-v="5">5</button>
+              <button class="btn key" data-v="6">6</button>
+              <button class="btn op" data-v="*">×</button>
+              <button class="btn key" data-v="1">1</button>
+              <button class="btn key" data-v="2">2</button>
+              <button class="btn key" data-v="3">3</button>
+              <button class="btn op" data-v="-">−</button>
+              <button class="btn key" data-v="0">0</button>
+              <button class="btn key" data-v=".">.</button>
+              <button class="btn eq col-span-2" data-v="+">+</button>
+              <button class="btn col-span-4 bg-emerald-500/90 hover:bg-emerald-500 text-white" id="basic-equals">=</button>
+            </div>
+          </div>
+          <div class="text-sm opacity-80 space-y-2">
+            <p>tips: pakai tombol keyboard juga bisa. contoh: <span class="kbd">1</span><span class="kbd">+</span><span class="kbd">2</span><span class="kbd">=</span></p>
+            <ul class="list-disc ml-5">
+              <li>aman: hanya menerima angka, + − × ÷, titik, dan tanda kurung.</li>
+              <li>fitur <em>DEL</em> hapus 1 karakter, <em>AC</em> hapus semua.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BMI -->
+      <section id="tab-bmi" class="card p-5 hidden">
+        <h2 class="text-lg font-semibold mb-3">kalkulator bmi</h2>
+        <div class="grid md:grid-cols-2 gap-4 items-start">
+          <div class="space-y-3">
+            <label class="block">berat (kg)
+              <input id="bmi-berat" type="number" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="50" />
+            </label>
+            <label class="block">tinggi (cm)
+              <input id="bmi-tinggi" type="number" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="160" />
+            </label>
+            <button id="bmi-hitung" class="btn bg-emerald-500/90 hover:bg-emerald-500 text-white">hitung</button>
+          </div>
+          <div class="space-y-2">
+            <p id="bmi-hasil" class="text-2xl font-semibold">—</p>
+            <p id="bmi-kategori" class="opacity-80">masukkan data dulu ya</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONVERSI -->
+      <section id="tab-konversi" class="card p-5 hidden">
+        <h2 class="text-lg font-semibold mb-3">kalkulator konversi satuan</h2>
+        <div class="space-y-3 md:space-y-0 md:grid md:grid-cols-3 md:gap-4">
+          <div class="space-y-2">
+            <label class="block">kategori
+              <select id="conv-kategori" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60">
+                <option value="panjang">panjang</option>
+                <option value="suhu">suhu</option>
+              </select>
+            </label>
+            <label class="block">nilai
+              <input id="conv-nilai" type="number" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="0" />
+            </label>
+          </div>
+          <div class="space-y-2">
+            <label class="block">dari
+              <select id="conv-dari" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60"></select>
+            </label>
+            <label class="block">ke
+              <select id="conv-ke" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60"></select>
+            </label>
+          </div>
+          <div class="space-y-2">
+            <label class="block">hasil
+              <input id="conv-hasil" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" readonly />
+            </label>
+            <button id="conv-hitung" class="btn bg-emerald-500/90 hover:bg-emerald-500 text-white w-full">konversi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEUANGAN -->
+      <section id="tab-keuangan" class="card p-5 hidden">
+        <h2 class="text-lg font-semibold mb-3">kalkulator keuangan mini (50/30/20)</h2>
+        <div class="grid md:grid-cols-2 gap-4 items-start">
+          <div class="space-y-3">
+            <label class="block">penghasilan bulanan (rp)
+              <input id="fin-gaji" type="number" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="3000000" />
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="block">needs %
+                <input id="fin-needs" type="number" class="w-full p-2 rounded-xl border bg-white/60 dark:bg-slate-800/60" value="50" />
+              </label>
+              <label class="block">wants %
+                <input id="fin-wants" type="number" class="w-full p-2 rounded-xl border bg-white/60 dark:bg-slate-800/60" value="30" />
+              </label>
+              <label class="block">savings %
+                <input id="fin-save" type="number" class="w-full p-2 rounded-xl border bg-white/60 dark:bg-slate-800/60" value="20" />
+              </label>
+            </div>
+            <button id="fin-hitung" class="btn bg-emerald-500/90 hover:bg-emerald-500 text-white">hitung</button>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div id="fin-hasil" class="text-lg font-semibold">—</div>
+            <ul class="list-disc ml-5" id="fin-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCIENTIFIC -->
+      <section id="tab-scientific" class="card p-5 hidden">
+        <h2 class="text-lg font-semibold mb-3">kalkulator scientific sederhana</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <input id="sci-display" class="w-full text-right text-2xl md:text-3xl p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="0" readonly />
+            <div class="flex items-center gap-3 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" id="sci-rad" checked> radians</label>
+              <span class="opacity-70">(uncheck = degrees)</span>
+            </div>
+            <div class="grid-keys">
+              <button class="btn sci" data-f="sin">sin</button>
+              <button class="btn sci" data-f="cos">cos</button>
+              <button class="btn sci" data-f="tan">tan</button>
+              <button class="btn sci" data-f="sqrt">√</button>
+              <button class="btn sci" data-f="log10">log</button>
+              <button class="btn sci" data-f="ln">ln</button>
+              <button class="btn sci" data-f="pow2">x²</button>
+              <button class="btn sci" data-f="pow3">x³</button>
+              <button class="btn sci" data-f="pi">π</button>
+              <button class="btn sci" data-f="e">e</button>
+              <button class="btn sci-op" data-v="(">(</button>
+              <button class="btn sci-op" data-v=")">)</button>
+              <button class="btn sci-op" data-v="/">÷</button>
+              <button class="btn sci-op" data-v="*">×</button>
+              <button class="btn sci-op" data-v="-">−</button>
+              <button class="btn sci-op" data-v="+">+</button>
+              <button class="btn sci-num" data-v="7">7</button>
+              <button class="btn sci-num" data-v="8">8</button>
+              <button class="btn sci-num" data-v="9">9</button>
+              <button class="btn" id="sci-ac">AC</button>
+              <button class="btn sci-num" data-v="4">4</button>
+              <button class="btn sci-num" data-v="5">5</button>
+              <button class="btn sci-num" data-v="6">6</button>
+              <button class="btn" id="sci-del">DEL</button>
+              <button class="btn sci-num" data-v="1">1</button>
+              <button class="btn sci-num" data-v="2">2</button>
+              <button class="btn sci-num" data-v="3">3</button>
+              <button class="btn sci-num" data-v="0">0</button>
+              <button class="btn sci-num" data-v=".">.</button>
+              <button class="btn col-span-2 bg-emerald-500/90 hover:bg-emerald-500 text-white" id="sci-eq">=</button>
+            </div>
+          </div>
+          <div class="text-sm opacity-80 space-y-2">
+            <p>gunakan tombol untuk membangun ekspresi. contoh: <span class="kbd">sin</span>(<span class="kbd">30</span>) + <span class="kbd">√</span>(<span class="kbd">9</span>)</p>
+            <p>mode radians/derajat mempengaruhi sin/cos/tan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUN -->
+      <section id="tab-fun" class="card p-5 hidden">
+        <h2 class="text-lg font-semibold mb-3">fun corner</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="font-semibold">kalkulator cinta 💕</h3>
+            <input id="love-a" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="nama kamu" />
+            <input id="love-b" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" placeholder="nama doi" />
+            <button id="love-hitung" class="btn bg-pink-500/90 hover:bg-pink-500 text-white">hitung</button>
+            <div id="love-hasil" class="text-xl font-semibold">—</div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-semibold">kalkulator umur 🎂</h3>
+            <input id="age-date" type="date" class="w-full p-3 rounded-xl border bg-white/60 dark:bg-slate-800/60" />
+            <button id="age-hitung" class="btn bg-emerald-500/90 hover:bg-emerald-500 text-white">hitung</button>
+            <div id="age-hasil" class="text-xl font-semibold">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- petunjuk -->
+      <section id="petunjuk" class="rounded-2xl shadow-xl border border-white/10 bg-white/70 backdrop-blur dark:bg-slate-900/70 dark:border-slate-800 p-5">
+        <h2 class="text-lg font-semibold mb-2">petunjuk & catatan</h2>
+        <ul class="list-disc ml-5 text-sm space-y-1">
+          <li>klik tab di atas untuk pindah kalkulator.</li>
+          <li>tombol 🌙/☀️ untuk dark mode.</li>
+          <li>semua berjalan 100% di browser (no backend).</li>
+        </ul>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+     // dark mode toggle
+     const darkToggle = document.getElementById('darkToggle');
+    const root = document.documentElement;
+    const setDark = (on)=>{
+      on ? root.classList.add('dark') : root.classList.remove('dark');
+      localStorage.setItem('rani-dark', on?'1':'0');
+    };
+    setDark(localStorage.getItem('rani-dark')==='1');
+    darkToggle.addEventListener('click', ()=> setDark(!root.classList.contains('dark')));
+
+    // tabs
+    const tabs = ['basic','bmi','konversi','keuangan','scientific','fun'];
+    const showTab = (name)=>{
+      tabs.forEach(t=> document.getElementById('tab-'+t)?.classList.toggle('hidden', t!==name));
+      document.querySelectorAll('.tab-btn').forEach(b=> {
+        b.classList.toggle('bg-emerald-500/90', b.dataset.tab===name);
+        b.classList.toggle('text-white', b.dataset.tab===name);
+      });
+      localStorage.setItem('rani-tab', name);
+    };
+    document.querySelectorAll('.tab-btn').forEach(btn=> btn.addEventListener('click', ()=> showTab(btn.dataset.tab)));
+    showTab(localStorage.getItem('rani-tab') || 'basic');
+
+    // BASIC calculator
+    const bdisp = document.getElementById('basic-display');
+    const safeExpr = (s)=> /^[0-9+\-*/().\s]+$/.test(s);
+    const append = (v)=>{ bdisp.value = (bdisp.value||'') + v; };
+    document.querySelectorAll('#tab-basic .key').forEach(k=> k.addEventListener('click', ()=> append(k.dataset.v)));
+    document.querySelectorAll('#tab-basic .op').forEach(k=>{
+      k.addEventListener('click', ()=>{
+        const v = k.dataset.v;
+        if(v==='AC') bdisp.value='';
+        else if(v==='DEL') bdisp.value = (bdisp.value||'').slice(0,-1);
+        else append(v);
+      })
+    });
+    document.getElementById('basic-equals').addEventListener('click', ()=>{
+      const exp = (bdisp.value||'').trim();
+      if(!exp) return;
+      if(!safeExpr(exp)) { bdisp.value='input invalid'; return; }
+      try{ bdisp.value = (Function('return ('+exp+')'))().toString(); }catch{ bdisp.value='error'; }
+    });
+    window.addEventListener('keydown', (e)=>{
+      if(['Enter','='].includes(e.key)) { e.preventDefault(); document.getElementById('basic-equals').click(); return; }
+      if(e.key==='Backspace') { e.preventDefault(); bdisp.value = (bdisp.value||'').slice(0,-1); return; }
+      const allowed = '0123456789+-*/().';
+      if(allowed.includes(e.key)) append(e.key);
+    });
+
+    // BMI
+    document.getElementById('bmi-hitung').addEventListener('click', ()=>{
+      const kg = parseFloat(document.getElementById('bmi-berat').value);
+      const cm = parseFloat(document.getElementById('bmi-tinggi').value);
+      if(!(kg>0 && cm>0)) return;
+      const m = cm/100; const bmi = kg/(m*m);
+      const out = document.getElementById('bmi-hasil');
+      out.textContent = 'BMI: '+ bmi.toFixed(2);
+      const kat = document.getElementById('bmi-kategori');
+      let k='';
+      if(bmi<18.5) k='kekurangan berat badan';
+      else if(bmi<23) k='normal';
+      else if(bmi<27.5) k='berisiko/overweight';
+      else k='obesitas';
+      kat.textContent = 'kategori: '+k;
+    });
+
+    // KONVERSI
+    const units = {
+      panjang: ['mm','cm','m','km'],
+      suhu: ['C','F','K']
+    };
+    const dariSel = document.getElementById('conv-dari');
+    const keSel = document.getElementById('conv-ke');
+    const katSel = document.getElementById('conv-kategori');
+    const fillUnits = ()=>{
+      const u = units[katSel.value];
+      dariSel.innerHTML = u.map(x=>`<option>${x}</option>`).join('');
+      keSel.innerHTML = u.map(x=>`<option>${x}</option>`).join('');
+      keSel.selectedIndex = 1;
+    };
+    katSel.addEventListener('change', fillUnits);
+    fillUnits();
+    function convPanjang(val, dari, ke){
+      const toM = {mm: v=>v/1000, cm:v=>v/100, m:v=>v, km:v=>v*1000}[dari](val);
+      const fromM = {mm: v=>v*1000, cm:v=>v*100, m:v=>v, km:v=>v/1000}[ke];
+      return fromM(toM);
+    }
+    function convSuhu(val, dari, ke){
+      let C;
+      if(dari==='C') C=val; else if(dari==='F') C=(val-32)*5/9; else C=val-273.15;
+      if(ke==='C') return C; if(ke==='F') return C*9/5+32; return C+273.15;
+    }
+    document.getElementById('conv-hitung').addEventListener('click', ()=>{
+      const val = parseFloat(document.getElementById('conv-nilai').value);
+      if(isNaN(val)) return;
+      const d = dariSel.value, k = keSel.value, cat = katSel.value;
+      let res = 0;
+      if(cat==='panjang') res = convPanjang(val, d, k);
+      else res = convSuhu(val, d, k);
+      document.getElementById('conv-hasil').value = Number(res.toFixed(6));
+    });
+
+    // FINANCE 50/30/20
+    document.getElementById('fin-hitung').addEventListener('click', ()=>{
+      const g = Number(document.getElementById('fin-gaji').value||0);
+      const p1 = Number(document.getElementById('fin-needs').value||50);
+      const p2 = Number(document.getElementById('fin-wants').value||30);
+      const p3 = Number(document.getElementById('fin-save').value||20);
+      const totalP = p1+p2+p3;
+      if(!g || totalP!==100){
+        document.getElementById('fin-hasil').textContent = 'isi gaji & pastikan persentase = 100%';
+        document.getElementById('fin-list').innerHTML='';
+        return;
+      }
+      const needs = g*p1/100, wants=g*p2/100, save=g*p3/100;
+      document.getElementById('fin-hasil').textContent = 'rekomendasi alokasi:';
+      const fmt = (n)=> new Intl.NumberFormat('id-ID', {style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+      document.getElementById('fin-list').innerHTML = `
+        <li>kebutuhan: <strong>${fmt(needs)}</strong></li>
+        <li>keinginan: <strong>${fmt(wants)}</strong></li>
+        <li>tabungan/investasi: <strong>${fmt(save)}</strong></li>
+        <li>proyeksi 6 bulan (tabungan): <strong>${fmt(save*6)}</strong></li>`;
+    });
+
+    // SCIENTIFIC
+    const sdisp = document.getElementById('sci-display');
+    const sciRad = document.getElementById('sci-rad');
+    function appendSci(v){ sdisp.value = (sdisp.value||'') + v; }
+    document.querySelectorAll('.sci-num,.sci-op').forEach(b=> b.addEventListener('click', ()=> appendSci(b.dataset.v)));
+    document.getElementById('sci-ac').addEventListener('click', ()=> sdisp.value='');
+    document.getElementById('sci-del').addEventListener('click', ()=> sdisp.value = (sdisp.value||'').slice(0,-1));
+    document.querySelectorAll('.sci').forEach(b=> b.addEventListener('click', ()=>{
+      const f = b.dataset.f;
+      if(['pi','e'].includes(f)) { appendSci(f==='pi'?Math.PI.toString():Math.E.toString()); return; }
+      if(f==='sqrt') { appendSci('Math.sqrt('); return; }
+      if(f==='log10') { appendSci('Math.log10('); return; }
+      if(f==='ln') { appendSci('Math.log('); return; }
+      if(f==='pow2') { appendSci('**2'); return; }
+      if(f==='pow3') { appendSci('**3'); return; }
+      if(['sin','cos','tan'].includes(f)) { appendSci(`__${f}(`); return; }
+    }));
+    document.getElementById('sci-eq').addEventListener('click', ()=>{
+      let exp = (sdisp.value||'').trim();
+      if(!exp) return;
+      // replace __sin(x) with Math.sin(rad(x)) or deg->rad
+      function rep(trig){
+        const re = new RegExp(`__${trig}\\(`,'g');
+        return exp.replace(re, `Math.${trig}(` + (sciRad.checked? '':'(Math.PI/180)*'));
+      }
+      exp = rep('sin'); exp = exp.replace(/__cos\(/g, `Math.cos(` + (sciRad.checked? '':'(Math.PI/180)*'));
+      exp = exp.replace(/__tan\(/g, `Math.tan(` + (sciRad.checked? '':'(Math.PI/180)*'));
+      if(!/^[0-9+\-*/().,\sA-Za-z0-9_*]+$/.test(exp)) { sdisp.value='input invalid'; return; }
+      try { sdisp.value = (Function('return ('+exp+')'))().toString(); }
+      catch { sdisp.value='error'; }
+    });
+
+    // FUN: love
+    function hashStr(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h<<5)-h + s.charCodeAt(i); h|=0; } return h>>>0; }
+    document.getElementById('love-hitung').addEventListener('click', ()=>{
+      const a = (document.getElementById('love-a').value||'').trim();
+      const b = (document.getElementById('love-b').value||'').trim();
+      if(!a||!b) return;
+      const seed = (hashStr(a)+hashStr(b))%101; // 0..100
+      document.getElementById('love-hasil').textContent = `${a} ❤ ${b} = ${seed}% cocok!`;
+    });
+
+    // FUN: age
+    document.getElementById('age-hitung').addEventListener('click', ()=>{
+      const val = document.getElementById('age-date').value;
+      if(!val) return;
+      const birth = new Date(val+'T00:00:00');
+      const now = new Date();
+      let years = now.getFullYear()-birth.getFullYear();
+      let months = now.getMonth()-birth.getMonth();
+      let days = now.getDate()-birth.getDate();
+      if(days<0){ months--; const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate(); days += prevMonth; }
+      if(months<0){ years--; months += 12; }
+      document.getElementById('age-hasil').textContent = `${years} tahun, ${months} bulan, ${days} hari`;
+    });
+  </script>
+</body>
+</html>
